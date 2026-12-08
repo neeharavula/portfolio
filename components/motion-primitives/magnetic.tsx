@@ -25,7 +25,9 @@ export function Magnetic({
   actionArea = 'self',
   springOptions = SPRING_CONFIG,
 }: MagneticProps) {
-  const [isHovered, setIsHovered] = useState(false);
+  // 'global' is always hovered; others track pointer enter/leave
+  const [hoverState, setIsHovered] = useState(false);
+  const isHovered = actionArea === 'global' || hoverState;
   const ref = useRef<HTMLDivElement>(null);
 
   const x = useMotionValue(0);
@@ -61,7 +63,7 @@ export function Magnetic({
     return () => {
       document.removeEventListener('mousemove', calculateDistance);
     };
-  }, [ref, isHovered, intensity, range]);
+  }, [ref, isHovered, intensity, range, x, y]);
 
   useEffect(() => {
     if (actionArea === 'parent' && ref.current?.parentElement) {
@@ -77,8 +79,6 @@ export function Magnetic({
         parent.removeEventListener('mouseenter', handleParentEnter);
         parent.removeEventListener('mouseleave', handleParentLeave);
       };
-    } else if (actionArea === 'global') {
-      setIsHovered(true);
     }
   }, [actionArea]);
 

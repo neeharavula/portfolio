@@ -3,17 +3,30 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { motion, useMotionValue, useSpring } from "motion/react";
 import { ArrowUpRightIcon } from "@phosphor-icons/react/ssr";
 import { useCursor } from "@/components/cursor-context";
 
+const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
+
 const isTouchDevice = () =>
   "ontouchstart" in window || navigator.maxTouchPoints > 0;
 
+// Enabled on non-touch clients without reduced motion; re-checks if the
+// reduced-motion preference changes. Always false during SSR.
+const subscribe = (onChange: () => void) => {
+  const query = window.matchMedia(REDUCED_MOTION);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+};
+const getEnabled = () =>
+  !window.matchMedia(REDUCED_MOTION).matches && !isTouchDevice();
+const getServerEnabled = () => false;
+
 const CustomCursor = () => {
   const { label } = useCursor();
-  const [enabled, setEnabled] = useState(false);
+  const enabled = useSyncExternalStore(subscribe, getEnabled, getServerEnabled);
 
   const mouseX = useMotionValue(-100);
   const mouseY = useMotionValue(-100);
@@ -21,12 +34,7 @@ const CustomCursor = () => {
   const springY = useSpring(mouseY, { stiffness: 500, damping: 40, mass: 0.5 });
 
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    );
-    if (prefersReducedMotion.matches || isTouchDevice()) return;
-
-    setEnabled(true);
+    if (!enabled) return;
 
     const onMouseMove = (e: MouseEvent) => {
       mouseX.set(e.clientX);
@@ -34,7 +42,7 @@ const CustomCursor = () => {
     };
     window.addEventListener("mousemove", onMouseMove);
     return () => window.removeEventListener("mousemove", onMouseMove);
-  }, [mouseX, mouseY]);
+  }, [enabled, mouseX, mouseY]);
 
   if (!enabled) return null;
 

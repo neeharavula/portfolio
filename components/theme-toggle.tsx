@@ -2,19 +2,15 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 import { AnimatePresence, motion } from "motion/react";
 import { SunIcon, MoonIcon } from "@phosphor-icons/react/ssr";
 import { Magnetic } from "@/components/motion-primitives/magnetic";
+import { useMounted } from "@/lib/use-mounted";
 
 const ThemeToggle = () => {
   const { resolvedTheme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useMounted();
 
   const toggleTheme = () => {
     setTheme(resolvedTheme === "dark" ? "light" : "dark");

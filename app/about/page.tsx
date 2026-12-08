@@ -13,7 +13,6 @@ import {
   XLogoIcon,
   GithubLogoIcon,
   InstagramLogoIcon,
-  SpotifyLogoIcon,
 } from "@phosphor-icons/react/ssr";
 import { resumeSections } from "@/data/resume-data";
 import Section from "@/components/section";

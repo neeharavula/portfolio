@@ -18,6 +18,7 @@ import {
   Variant,
 } from 'motion/react';
 import { createPortal } from 'react-dom';
+import { useMounted } from '@/lib/use-mounted';
 import { cn } from '@/lib/utils';
 import { XIcon } from '@phosphor-icons/react/ssr';
 import useClickOutside from '@/components/motion-primitives/useClickOutside';
@@ -228,12 +229,7 @@ export type MorphingDialogContainerProps = {
 
 function MorphingDialogContainer({ children }: MorphingDialogContainerProps) {
   const { isOpen, uniqueId } = useMorphingDialog();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-    return () => setMounted(false);
-  }, []);
+  const mounted = useMounted();
 
   if (!mounted) return null;
 

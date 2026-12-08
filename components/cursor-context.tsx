@@ -2,7 +2,7 @@
 
 "use client";
 
-import { createContext, useContext, useEffect, useState, ReactNode } from "react";
+import { createContext, useContext, useState, ReactNode } from "react";
 import { usePathname } from "next/navigation";
 
 type CursorContextValue = {
@@ -18,9 +18,11 @@ export const CursorProvider = ({ children }: { children: ReactNode }) => {
 
   // Resets the cursor if navigation happens before onMouseLeave fires
   // (e.g. clicking a card), so the pill doesn't get stuck on the next page.
-  useEffect(() => {
+  const [prevPathname, setPrevPathname] = useState(pathname);
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
     setLabel(null);
-  }, [pathname]);
+  }
 
   return (
     <CursorContext.Provider value={{ label, setLabel }}>
