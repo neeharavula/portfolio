@@ -26,11 +26,12 @@ import {
   // Platforms
   VercelOriginal,
   ViteOriginal,
+  GooglecolabOriginal,
   // DevOps
   AnsibleOriginal,
   PodmanOriginal,
 } from "devicons-react";
-import { SiStackblitz } from "react-icons/si";
+import { SiBluesky, SiNvidia, SiStackblitz } from "react-icons/si";
 import { TbBrandTwilio } from "react-icons/tb";
 import { ComponentType } from "react";
 
@@ -43,6 +44,14 @@ const TwilioIcon: ComponentType<IconProps> = ({ className, size }) => (
 
 const StackblitzIcon: ComponentType<IconProps> = ({ className, size }) => (
   <SiStackblitz className={`text-[#1389FD] ${className ?? ""}`} size={size} />
+);
+
+const BlueskyIcon: ComponentType<IconProps> = ({ className, size }) => (
+  <SiBluesky className={`text-[#1185FE] ${className ?? ""}`} size={size} />
+);
+
+const NvidiaIcon: ComponentType<IconProps> = ({ className, size }) => (
+  <SiNvidia className={`text-[#76B900] ${className ?? ""}`} size={size} />
 );
 
 // Icon map
@@ -83,6 +92,9 @@ export const iconMap: Record<string, ComponentType<IconProps>> = {
   // DevOps
   ansible: AnsibleOriginal,
   podman: PodmanOriginal,
+  bluesky: BlueskyIcon,
+  colab: GooglecolabOriginal,
+  nvidia: NvidiaIcon,
 };
 
 // Icons that render as solid black (or black + white) shapes by default,
@@ -123,4 +135,7 @@ export const iconLabels: Record<string, string> = {
 
   ansible: "Ansible",
   podman: "Podman",
+  bluesky: "Bluesky",
+  colab: "Google Colab",
+  nvidia: "NVIDIA",
 };

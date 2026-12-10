@@ -1,0 +1,123 @@
+---
+name: "Bluesky Engagement Labeler"
+org: ""
+date: "2026"
+timeline: "October 2026 – December 2026"
+role: "Software Engineer"
+team: "2 Engineers, 2 Researchers"
+tags: ["Trust & Safety", "Data", "Research"]
+stack: ["python", "bluesky"]
+description: "An account-level Bluesky labeler that surfaces templated, engagement-seeking reply patterns hidden across 30 days of public activity."
+image: "https://f6ciazohrats9a1e.public.blob.vercel-storage.com/work/projects/bluesky-engagement-labeler/cover-v4.png"
+type: "project"
+---
+
+## Overview
+
+For a **Trust and Safety** class at **Cornell Tech**, I worked in a team of four to
+build a **Bluesky labeler** that flags accounts showing a **potential
+engagement-seeking reply pattern**. Instead of judging any one reply, the
+labeler looks at an account's public replies over 30 days and surfaces
+patterns that aren't visible from a single post, giving people the context
+they need to decide for themselves whether to engage or not.
+
+## The Problem
+
+On Bluesky, some accounts reply to strangers' posts with what reads like a
+thoughtful, personal response. On its own, nothing seems off. But when you scroll
+through the account's profile, you'll start to notice that every reply
+follows the same three moves, no matter the conversation:
+
+<NumberedList color="#1185FE">
+<NumberedItem>Picks out a specific detail from the post,</NumberedItem>
+<NumberedItem>Says why it matters, and</NumberedItem>
+<NumberedItem>Asks a follow-up question</NumberedItem>
+</NumberedList>
+
+One reply like this isn't a big deal, but repeated across hundreds of
+threads, they start to crowd out real discussion and can pull people into
+answering what feels like a personal question. Since the pattern only shows
+up when you look at many replies together, we designed our labeler to work
+at the **account level** rather than judging individual posts.
+
+<ImageRow caption="Two replies from the same account. Each picks out a detail, says why it matters, and ends with a question.">
+<RowImage src="https://f6ciazohrats9a1e.public.blob.vercel-storage.com/work/projects/bluesky-engagement-labeler/templated-reply-1.png" width="1356" height="640" alt="Templated Bluesky reply to a post about a Cornell AI grant" />
+<RowImage src="https://f6ciazohrats9a1e.public.blob.vercel-storage.com/work/projects/bluesky-engagement-labeler/templated-reply-2-soft.png" width="1892" height="800" alt="Templated Bluesky reply to a post about AI resolving merge conflicts" />
+</ImageRow>
+
+## Approach
+
+We were careful not to make claims about an account's intent, or whether its
+replies were written by AI. Instead, the label simply describes observable
+behavior over a 30-day window. An account gets flagged when it meets **at
+least three of five signals**:
+
+- **High reply volume**: 150+ replies per day
+- **Direct replies**: 80%+ of replies go directly to someone else's post
+- **One reply per thread**: in 85%+ of threads, the account replies once and
+  never follows up
+- **Recurring wording**: 20%+ of replies reuse the same three-word phrase
+- **Engagement requests**: 5%+ of replies ask for things like a "follow back"
+  or to "connect"
+
+Requiring three different signals was an intentional decision. We didn't want to
+penalize people just for being very active or having a recognizable writing
+style, so no single signal, whether volume or phrasing, is enough on its own
+to trigger the label.
+
+## Contributions
+
+My work focused on the data and evaluation side of the project, building the
+pipeline our rule was developed and tested against:
+
+- **Data collection**: Using **Python** and the public **Bluesky API**, I built
+  a collector that samples a mix of frequent repliers, similar comparison
+  accounts, and accounts replying to popular posts. It gathered nearly
+  **176,000 posts and replies** from our 80 development accounts in under
+  four minutes.
+- **Blind annotation**: I wrote the **annotation rubric** for my teammates to
+  follow and a tool that generates **blind review packets**, showing each
+  account's replies next to the posts they responded to, without revealing
+  what the labeler decided. Two teammates labeled every account
+  independently, and a comparison script flagged any disagreements to
+  resolve together.
+- **Reply signals**: I implemented the reply-level signals and tuned their
+  thresholds to match what our team agreed on after reviewing the annotated
+  data.
+
+## Results
+
+Once we were happy with our thresholds on the 80 development accounts, we
+**froze the rule** and ran it on 30 new accounts it had never seen
+to get an honest read on how well it would hold up.
+
+<OutcomeGrid caption="Note: Each dot represents one account.">
+<OutcomeSet title="Development set" truePositives="5" falsePositives="0" falseNegatives="1" trueNegatives="74" precision="100%" recall="83%" accuracy="98.7%" />
+<OutcomeSet title="Held-out test set" truePositives="2" falsePositives="1" falseNegatives="1" trueNegatives="26" precision="66.7%" recall="66.7%" accuracy="93.3%" />
+</OutcomeGrid>
+
+On the development accounts, the labeler never flagged anyone it shouldn't
+have. It did miss some accounts we would have flagged ourselves. The new
+accounts were tougher and led to two mistakes that each taught us something:
+
+- The first was a **false flag**: One person happened to repeat the same political
+statement in a few replies, and the labeler mistook their opinion for a
+template.
+- The second was a **miss**: An account paired formulaic praise with
+frequent follow requests, but only hit two of the five signals. Both showed
+us that some signals are stronger evidence than others, and that weighting them
+differently could be a good next step.
+
+## Reflections
+
+This project changed the way I think about moderation tools. Building the
+labeler itself was only half the challenge; the harder part was deciding
+what a label should be allowed to say, and what happens to a real person
+when it gets things wrong. A false flag can follow someone around, leading
+others to hide, block, or distrust them. If we were to take this live, we'd
+want to show exactly which signals triggered each label, let labels expire
+once behavior changes, and have eyes reviewing every flag.
+
+Working across engineering and research with my team also showed me how much
+of trust and safety work happens before any code is written, in carefully
+defining the problem and thinking through who a label might affect.

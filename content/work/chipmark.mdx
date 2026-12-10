@@ -1,0 +1,118 @@
+---
+name: "Chipmark"
+org: ""
+date: "2026"
+timeline: "September 2026 – December 2026"
+role: "Software Engineer"
+team: "3 Members"
+tags: ["Product", "Hardware", "Research"]
+stack: ["python", "colab", "nvidia", "html", "vercel"]
+description: "A verified health record, or Passport, for every used GPU, so it can be bought, sold, or leased on evidence instead of a seller's word."
+image: ""
+type: "project"
+---
+
+## Overview
+
+For **Cornell Tech's Product Studio**, I worked in a team of three to answer
+the question: _how might we reduce the environmental footprint of AI and
+computing?_ Our answer was to keep the chips we've already made working
+longer. **Chipmark** gives every used GPU a **Passport**, a health
+certificate built entirely from data the chip reports about itself, so it
+can be sold or leased based on real evidence rather than the seller's word.
+
+## The Problem
+
+Used GPUs are a lot cheaper than new ones, and for most buyers, price is
+what matters most. The catch is that there's no way to tell what a used card
+has been through. Listings tend to say things like "fully tested" and
+"excellent working condition," and buyers are left to take it on faith. In
+one review we came across, a buyer discovered that the card's error counter
+had been reset to zero, likely to make it look healthier than it was.
+
+That lack of trust keeps working chips out of circulation. And every used
+GPU that finds a new home is one less new chip manufactured and one less
+in the e-waste pile. For memory-heavy work like serving AI models, reusing
+a single A100 saves an estimated **144–239 kg of CO2e**.
+
+## The Product
+
+Chipmark takes a GPU from a seller's server all the way to a sale:
+
+<NumberedList color="#E06464">
+<NumberedItem>**Read**: a lightweight collector reads the chip's specs, health, and wear straight from the driver</NumberedItem>
+<NumberedItem>**Rent**: sellers can price and book out a card's idle hours</NumberedItem>
+<NumberedItem>**Passport**: health, wear, and temperature history are compiled into a signed record, so any edits show</NumberedItem>
+<NumberedItem>**Sell or borrow**: the same record can price a sale or back a credit line</NumberedItem>
+</NumberedList>
+
+The heart of it is the **collector**, a single **Python** script that a seller
+can run on their own machine with no install, no admin rights, and no
+network access. It reads **34 fields** across a card's identity, health,
+wear, and usage, and signs the result so the seller can review the file
+before sending it but can't alter it afterward. Every screen in our
+**prototype** is built from that signed record.
+
+## Testing Our Riskiest Assumptions
+
+Before building further, we mapped out every claim Chipmark's success
+depended on, across demand, supply, and value, and rated how confident we
+were in each one. The shakiest claims became our experiments.
+
+<ProjectImage
+  src="https://f6ciazohrats9a1e.public.blob.vercel-storage.com/work/projects/chipmark/claims-chain.png"
+  alt="Chipmark claims chain, mapping every assumption by confidence level"
+  caption="Our claims chain: green claims likely hold, yellow are unsure, and red could easily be wrong."
+/>
+
+- **Can a seller fill in a Passport on their own?** We ran the collector on
+  a real NVIDIA T4 as a normal user. It read **25 out of 25** reportable
+  fields, gave identical results on both runs, and took about 0.2 seconds
+  per chip, well above our bar of 80%.
+- **Does proof of condition raise a GPU's price?** Prices for the same
+  model swung by **20–30%** across listings, so a small premium like our
+  planned 6% fee would get lost in the noise. We estimate the real
+  premium is closer to 2–5%.
+- **Would GPU teams adopt a Passport?** We reached out to 50 teams. Of the
+  6 that replied, **2 said yes**, both teams that buy or run their own
+  GPUs. Lenders wanted independent validation first, and data centers
+  already had their own tools.
+
+Each result changed the product. We now mark any usage history from before
+Chipmark as seller-declared, focus first on labs and startups buying used
+GPUs, and pitch faster sales and fewer returns rather than just a higher
+price.
+
+## Contributions
+
+My work focused on turning our first experiment into real, trustworthy
+results and preparing the data for the other two:
+
+- **Running the collector on real hardware**: I built a **Google Colab**
+  notebook that runs our collector on a T4 GPU twice, once as a normal user
+  (the number that counts) and once as an admin for comparison, producing
+  our first real Passport data.
+- **Honest scoring**: Not every GPU can report every field, so I researched
+  **NVIDIA's documentation** to build a map of which fields each GPU model
+  actually supports. Coverage is now scored against what a card _can_
+  report, and I fixed a bug in our analyzer where failed reads were quietly
+  inflating coverage to 100%.
+- **Pricing and outreach**: I wrote a script to measure how much used GPU
+  prices vary within the same model for our pricing experiment, and helped
+  put together the list of institutions we contacted for our adoption
+  experiment.
+
+## Reflections
+
+Product Studio pushed me to think like a founder, not just an engineer.
+It was exciting to see the Passport work on real hardware, but the bigger
+lesson was how much every experiment reshaped what we were building. If I
+did it again, I'd ask for cluster access on day one, check what GPUs
+actually report before choosing which fields to promise, and set a clear
+adoption goal before reaching out to anyone.
+
+We left Demo Day confident that Chipmark is worth pursuing. The Passport
+works, and our next step would be proving that real buyers will use it and
+pay for it, starting with a pilot alongside the two teams that said yes.
+
+<LinkButton href="https://chipmark-swart.vercel.app/" label="Try Chipmark" />
