@@ -66,6 +66,26 @@ const RowImage = ({ src, alt, width, height }: RowImageProps) => (
   </div>
 );
 
+// Headline numbers as a row of stat tiles (stacks on mobile).
+// <StatRow><Stat value="86%">label text, can include <Ref /></Stat></StatRow>
+// `color` sets the tile background (e.g. the project's brand color); text
+// turns white on it. Without it, tiles use the theme's gray.
+const StatRow = ({ children, color }: { children: ReactNode; color?: string }) => (
+  <div
+    className={`mt-8 mb-8 grid gap-md sm:grid-cols-2 ${color ? "has-stat-color" : ""}`}
+    style={color ? ({ "--stat-color": color } as CSSProperties) : undefined}
+  >
+    {children}
+  </div>
+);
+
+const Stat = ({ value, children }: { value: string; children: ReactNode }) => (
+  <div className="rounded-lg bg-background-code p-lg in-[.has-stat-color]:bg-(--stat-color) in-[.has-stat-color]:text-white in-[.has-stat-color]:[&_a]:text-white">
+    <p className="font-header text-2xl text-header in-[.has-stat-color]:text-white">{value}</p>
+    <p className="mt-xs text-tertiary leading-relaxed in-[.has-stat-color]:text-white">{children}</p>
+  </div>
+);
+
 // Outcome dot chart: one dot per item, grouped by how a classifier did.
 // Mistakes use a warm color that passes CVD/contrast checks in both themes,
 // and also differ in shape (filled vs ring) so color is never the only cue.
@@ -196,7 +216,76 @@ const NumberedList = ({ children, color }: NumberedListProps) => (
   </ol>
 );
 
-const NumberedItem = ({ children }: { children: ReactNode }) => children;
+// Wrapped in a div so inline bold/links flow as text instead of each
+// becoming its own flex column inside the <li>
+const NumberedItem = ({ children }: { children: ReactNode }) => (
+  <div className="min-w-0">{children}</div>
+);
+
+// Experiment results as a table: question | headline result | what we learned.
+// Rows stack into cards on mobile.
+// <ExperimentTable><Experiment question="..." result="25/25">details</Experiment></ExperimentTable>
+// `color` tints the Result column, e.g. the project's brand color.
+const ExperimentTable = ({ children, color }: { children: ReactNode; color?: string }) => (
+  <div
+    className="mt-8 mb-8 text-primary"
+    style={color ? ({ "--result-color": color } as CSSProperties) : undefined}
+  >
+    <div className="hidden sm:grid grid-cols-[1.1fr_0.6fr_2fr] gap-lg pb-sm font-navigation text-xs uppercase text-tertiary">
+      <span>Experiment</span>
+      <span>Result</span>
+      <span>What we learned</span>
+    </div>
+    {children}
+  </div>
+);
+
+type ExperimentProps = {
+  question: string;
+  result: string;
+  children: ReactNode;
+};
+
+const Experiment = ({ question, result, children }: ExperimentProps) => (
+  <div className="grid gap-xs border-t border-page-divider py-lg sm:grid-cols-[1.1fr_0.6fr_2fr] sm:gap-lg">
+    <p className="font-medium">{question}</p>
+    <p className="font-medium text-(--result-color,var(--text-primary))">{result}</p>
+    <div className="leading-relaxed">{children}</div>
+  </div>
+);
+
+// Superscript citation marker, e.g. <Ref n="1" />, linking to its <Source>
+const Ref = ({ n }: { n: string }) => (
+  <sup id={`ref-back-${n}`} className="ml-0.5">
+    <a href={`#ref-${n}`} className="text-tertiary hover:text-accent">
+      [{n}]
+    </a>
+  </sup>
+);
+
+// Underlined inline link, for when a link should stand out from plain links
+const UnderlinedLink = ({ href, children }: { href: string; children: ReactNode }) => (
+  <a
+    href={href}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-tertiary hover:text-accent underline underline-offset-2"
+  >
+    {children}
+  </a>
+);
+
+// Citation list at the end of a case study, in caption-style gray text
+const Sources = ({ children }: { children: ReactNode }) => (
+  <ol className="mt-12 space-y-xs text-tertiary text-xs">{children}</ol>
+);
+
+const Source = ({ n, children }: { n: string; children: ReactNode }) => (
+  <li id={`ref-${n}`} className="scroll-mt-24">
+    <a href={`#ref-back-${n}`} className="hover:text-accent">[{n}]</a>{" "}
+    {children}
+  </li>
+);
 
 type EmbedProps = {
   src: string;
@@ -219,15 +308,20 @@ const Embed = ({ src, title }: EmbedProps) => (
 type LinkButtonProps = {
   href: string;
   label: string;
+  // Optional background, e.g. the project's brand color (text turns white)
+  color?: string;
 };
 
-const LinkButton = ({ href, label }: LinkButtonProps) => (
+const LinkButton = ({ href, label, color }: LinkButtonProps) => (
   <div className="mt-8 flex justify-center">
     <a
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex items-center gap-sm rounded-lg bg-[#6c92a6] px-lg py-sm font-navigation text-xs uppercase text-background hover:opacity-90"
+      style={color ? { backgroundColor: color } : undefined}
+      className={`inline-flex items-center gap-sm rounded-lg px-lg py-sm font-navigation text-xs uppercase hover:opacity-90 ${
+        color ? "text-white" : "bg-[#6c92a6] text-background"
+      }`}
     >
       {label}
       <ArrowUpRightIcon size={14} weight="bold" />
@@ -263,7 +357,7 @@ export const mdxComponents: MDXComponents = {
   strong: (props) => <strong className="font-medium" {...props} />,
   a: (props) => (
     <a
-      className="text-tertiary hover:text-accent underline underline-offset-2"
+      className="font-medium text-primary hover:text-accent"
       target="_blank"
       rel="noopener noreferrer"
       {...props}
@@ -284,10 +378,18 @@ export const mdxComponents: MDXComponents = {
   ProjectImage,
   ImageRow,
   RowImage,
+  StatRow,
+  Stat,
   OutcomeGrid,
   OutcomeSet,
   Embed,
   NumberedList,
   NumberedItem,
+  ExperimentTable,
+  Experiment,
   LinkButton,
+  Ref,
+  UnderlinedLink,
+  Sources,
+  Source,
 };
