@@ -27,6 +27,7 @@ import {
   VercelOriginal,
   ViteOriginal,
   GooglecolabOriginal,
+  RaspberrypiOriginal,
   // DevOps
   AnsibleOriginal,
   PodmanOriginal,
@@ -95,6 +96,7 @@ export const iconMap: Record<string, ComponentType<IconProps>> = {
   bluesky: BlueskyIcon,
   colab: GooglecolabOriginal,
   nvidia: NvidiaIcon,
+  "raspberry-pi": RaspberrypiOriginal,
 };
 
 // Icons that render as solid black (or black + white) shapes by default,
@@ -138,4 +140,5 @@ export const iconLabels: Record<string, string> = {
   bluesky: "Bluesky",
   colab: "Google Colab",
   nvidia: "NVIDIA",
+  "raspberry-pi": "Raspberry Pi",
 };

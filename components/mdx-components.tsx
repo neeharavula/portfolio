@@ -28,6 +28,31 @@ const ProjectImage = ({ src, alt, caption }: ProjectImageProps) => (
   </figure>
 );
 
+type ProjectVideoProps = {
+  src: string;
+  poster?: string;
+  caption?: string;
+  title: string;
+};
+
+// Inline video with native controls; loads nothing until played
+const ProjectVideo = ({ src, poster, caption, title }: ProjectVideoProps) => (
+  <figure className="mt-8 mb-8">
+    <video
+      src={src}
+      poster={poster}
+      title={title}
+      controls
+      playsInline
+      preload="none"
+      className="w-full h-auto rounded-lg bg-background-code"
+    />
+    {caption && (
+      <figcaption className="text-tertiary text-xs mt-sm">{caption}</figcaption>
+    )}
+  </figure>
+);
+
 type ImageRowProps = {
   children: ReactNode;
   caption?: string;
@@ -376,6 +401,7 @@ export const mdxComponents: MDXComponents = {
     />
   ),
   ProjectImage,
+  ProjectVideo,
   ImageRow,
   RowImage,
   StatRow,
