@@ -1,0 +1,140 @@
+---
+name: "Raspberry Jam"
+org: ""
+date: "2026"
+timeline: "November 2026 – December 2026"
+role: "Developer"
+team: "3 MS CS students"
+tags: ["Audio", "Design", "Physical Computing"]
+stack: ["python", "raspberry-pi"]
+description: "A Raspberry Pi–powered DJ turntable that lets anyone scratch, rewind, and mix music with a touch-sensitive record."
+image: "https://f6ciazohrats9a1e.public.blob.vercel-storage.com/work/projects/raspberry-jam/cover-terminal-v2.png"
+type: "project"
+---
+
+## Overview
+
+For my **Interactive Device Design** class at **Cornell Tech**, I worked in a team of 3 to build **Raspberry Jam**, an interactive DJ turntable.
+As music lovers, we wanted to capture the fun, hands-on feel of DJing in a way that anyone could pick up, even with no music background.
+
+Users mix music by touching copper pads on the disc to scratch, rewind, or freeze the beat, and they can adjust the tempo, volume, and 
+effects with physical controls. It all runs on a **Raspberry Pi 5**.
+
+
+<ProjectImage
+  src="https://f6ciazohrats9a1e.public.blob.vercel-storage.com/work/projects/raspberry-jam/setup-v2.jpg"
+  alt="Raspberry Jam on a table at demo day: a blue mixer, a gray turntable with copper pads on the disc, a speaker on a stand, and a laptop showing the terminal UI"
+  caption="Raspberry Jam at demo day, with the terminal UI on the laptop behind it."
+  priority
+/>
+
+## Design
+
+Raspberry Jam has 2 main components:
+- A **mixer** section containing LED screens for track
+information, Play and Stop buttons, and a volume knob
+- A **turntable** section with the record disc, FX buttons, and tempo slider
+
+The record has **eight copper pads wired in four pairs**, and each pair triggers a different effect. The user flow
+is as follows:
+
+<NumberedList color="#2D46D8">
+<NumberedItem>**Start**: press the green Play button, and a song starts with its waveform and BPM on the screens</NumberedItem>
+<NumberedItem>**Mix on the disc**: hold a copper pad to freeze the record, scratch it, stutter the beat, or spin it backwards</NumberedItem>
+<NumberedItem>**Add effects**: press the FX buttons to transition tracks or play an air horn over the music</NumberedItem>
+<NumberedItem>**Adjust**: slide the fader to change the tempo, and turn the knob to change the volume</NumberedItem>
+</NumberedList>
+
+We designed and 3D printed nine parts to give Raspberry Jam the look of
+a classic turntable, with room inside for the electronics.
+
+<ProjectImage
+  src="https://f6ciazohrats9a1e.public.blob.vercel-storage.com/work/projects/raspberry-jam/models-overview.png"
+  alt="Nine 3D-printed parts: deck, mixer case, mixer lid, platter, platter sensor, speaker stand, tonearm, tonearm base, and tonearm rest"
+/>
+
+## Architecture
+
+Every control connects to the Pi over a single **I2C** chain: the Play and
+Stop buttons, two FX buttons, a tempo slider, a volume knob, a touch sensor
+for the disc pads, and two LED displays.
+
+<ProjectImage
+  src="https://f6ciazohrats9a1e.public.blob.vercel-storage.com/work/projects/raspberry-jam/architecture-hardware-v2.png"
+  alt="Hardware diagram: a laptop connects to the Raspberry Pi 5 over SSH, the Pi sends audio to a USB speaker and connects over I2C to nine devices, and the MPR121 touch sensor reads the eight copper pads on the disc"
+  caption="Hardware: Every control and display shares one I2C chain to the Pi."
+/>
+
+On the software side, a Python loop reads every control every few
+milliseconds and passes the changes to the audio engine. The engine works
+like a virtual record: the whole song sits in memory, and a playhead moves
+through it at a speed set by the tempo slider and the disc. Holding the
+record stops the playhead, scratching rocks it back and forth, and
+rewinding runs it backwards. Just like real vinyl, the pitch changes with
+the speed.
+
+<ProjectImage
+  src="https://f6ciazohrats9a1e.public.blob.vercel-storage.com/work/projects/raspberry-jam/architecture-software-v2.png"
+  alt="Software diagram: hardware.py, pads.py, tracks and effects feed main.py, which sends commands to audio_engine.py, which drives the speaker, PiTFT, terminal UI, OLED and LEDs"
+  caption="Software: main.py reads the inputs and drives the audio engine. It also updates the OLED, LEDs, and terminal UI directly."
+/>
+
+## User Testing
+
+Before the final demo, we had two people try Raspberry Jam on their own.
+Both liked how hands-on it felt, and their feedback shaped our final
+version:
+
+- **More DJ moves**: One tester who DJs felt the disc was a little plain
+  and suggested beat roll and rewind, two effects they use when DJing. We
+  added both to the pads.
+- **More songs**: We expanded the playlist to five tracks so people could
+  try the same effects at different tempos.
+- **Better airflow**: The Pi was getting warm, so we added vents to the
+  mixer case.
+
+## Contributions
+
+My work focused on the software that brought the hardware to life:
+
+- **Audio engine**: I built the virtual record deck in **Python**, from
+  loading songs into memory to playing them at any speed or backwards. It
+  also handles the beat roll loop and mixes sound effects like the air horn
+  over the music without cutting it off.
+- **Hardware controls**: I wired up the I2C chain and wrote the code for
+  every control: the Play, Stop, and FX buttons, the tempo slider and its
+  LEDs, and the volume knob.
+- **Terminal UI and scripts**: I built a live terminal display that shows
+  the current and next song, the volume, tempo, and active effects, with an
+  ASCII record that spins, stops, and rewinds along with the disc. I also
+  wrote a hardware test script and a one-command launch script so anyone on
+  the team could easily start the deck.
+
+<ProjectImage
+  src="https://f6ciazohrats9a1e.public.blob.vercel-storage.com/work/projects/raspberry-jam/terminal-ui.png"
+  alt="Terminal UI showing the current song, next song, an ASCII record, volume, tempo, and active effects"
+  caption="The terminal UI, with the spinning ASCII record in the middle."
+/>
+
+## Reflections
+
+This class was my first time using a Raspberry Pi, and I loved how many
+possibilities it opened up! Getting hardware and software to work together
+changed how I think about building. A bug was no longer just a line of
+code. It could be a loose wire, two buttons sharing an address, or a
+speaker that only accepted one sample rate. Learning to debug across all of
+those layers was challenging, but it made getting the deck working that
+much more satisfying.
+
+The most rewarding moment was demo day: seeing people walk up, mix tracks,
+and jam out with their friends. With more time, I'd love to add a second deck and
+a crossfader so people could blend two songs like a real DJ setup.
+
+**TBA: VIDEO DEMO**
+
+<ProjectVideo
+  src="https://f6ciazohrats9a1e.public.blob.vercel-storage.com/work/projects/raspberry-jam/idd-demo.mp4"
+  poster="https://f6ciazohrats9a1e.public.blob.vercel-storage.com/work/projects/raspberry-jam/idd-demo-poster.jpg"
+  title="Raspberry Jam demo"
+  caption="Demo video, turn sound on!"
+/>

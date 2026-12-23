@@ -44,3 +44,7 @@ public/fonts
 # local-only tooling (run on the author's machine, not needed for the
 # deployed site, reference local paths/Blob upload behavior)
 /scripts
+
+# Claude Code skills/settings (local only)
+/.claude
+/AGENTS.md

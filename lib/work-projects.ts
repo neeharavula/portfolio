@@ -27,6 +27,9 @@ export type WorkProjectFrontmatter = {
   image: string;
   type: WorkProjectType;
   externalUrl?: string;
+  // true removes the project from the site (no card, no page) without
+  // deleting it; delete the line to bring it back
+  hidden?: boolean;
 };
 
 export type WorkProjectSummary = WorkProjectFrontmatter & { slug: string };
@@ -53,6 +56,7 @@ export const getAllWorkProjects = (): WorkProjectSummary[] =>
       const { data } = matter(raw);
       return { slug, ...(data as WorkProjectFrontmatter) };
     })
+    .filter((project) => !project.hidden)
     .sort((a, b) => getTimelineStart(b.timeline) - getTimelineStart(a.timeline));
 
 // Extracts h2 headings (and matching ids) to build the case study's table
@@ -74,7 +78,8 @@ export const getWorkProjectBySlug = async (slug: string) => {
   if (!fs.existsSync(filePath)) return null;
 
   const raw = fs.readFileSync(filePath, "utf8");
-  const { content: body } = matter(raw);
+  const { content: body, data } = matter(raw);
+  if (data.hidden) return null;
 
   const { content, frontmatter } = await compileMDX<WorkProjectFrontmatter>({
     source: raw,

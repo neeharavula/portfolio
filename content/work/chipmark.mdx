@@ -1,0 +1,162 @@
+---
+name: "Chipmark"
+org: ""
+date: "2026"
+timeline: "September 2026 – December 2026"
+role: "Developer & Researcher"
+team: "2 MS CS students, 1 MBA student, 1 coach, 1 industry advisor"
+tags: ["Product", "Hardware", "Research"]
+stack: ["python", "html", "vercel", "colab", "nvidia"]
+description: "A marketplace platform that gives used GPUs a verified health record, keeping working chips in use and out of e-waste."
+image: "https://f6ciazohrats9a1e.public.blob.vercel-storage.com/work/projects/chipmark/cover-v2.png"
+type: "project"
+---
+
+## Overview
+
+**[Product Studio](https://tech.cornell.edu/studio/curriculum/product-studio/)**
+is a semester-long course at **Cornell Tech** where students across disciplines work
+together to build a new product from idea to validated prototype. I worked in a team of 3 to answer the question: **_how might we reduce the environmental footprint of AI and
+computing?_** Our answer was to keep the chips we've already made in use longer and out of the e-waste pile.
+**Chipmark** gives every used
+GPU a **Passport**, a health certificate built from condition data the chip
+reports about itself. With real evidence instead of a seller's word, buyers
+can trust a used card enough to give it a second life.
+
+## Problem
+
+AI and computing produce a huge amount of e-waste. When a used GPU is
+repurposed instead of thrown out, it stays out of the landfill and saves a new
+chip from having to be made. For memory-heavy work like serving AI models, reusing a
+single [A100 GPU](https://www.nvidia.com/en-us/data-center/a100/) saves an estimated **144–239 kg of CO2e**<Ref n="1" />.
+
+<StatRow color="#C94A4A">
+<Stat value="1.2 – 5.0 million tonnes">of extra e-waste that generative AI could create between 2020 and 2030<Ref n="2" /></Stat>
+<Stat value="Up to 86%">of that waste could be avoided by keeping hardware in use longer, reusing parts, and recycling<Ref n="2" /></Stat>
+</StatRow>
+
+The catch is that used GPUs are hard to trust. Listings tend to say things like "fully tested"
+and "excellent working condition," and buyers are left to take it on faith.
+In one eBay review we came across, a buyer discovered that the chip's error
+counter had been reset to zero, likely to make it look healthier than it
+was. That lack of trust can keep working chips unsold and out of circulation.
+
+## Pitch & Wedge
+
+Early on, we realized that most companies buying GPUs don't make decisions
+based on environmental impact, and instead care more about speed, efficiency,
+and cost. So instead of asking them to go green, we focused on something
+they already want: saving money. Used GPUs are a lot cheaper than new ones,
+and for most buyers, price is what matters most. If we could make buying
+used a safe bet, keeping hardware in circulation would pay off for buyers
+and the planet alike.
+
+Our wedge was the corner of the market where that trust gap hurts most. We
+started with mid-size GPU operators as sellers: newer GPU clouds,
+crypto miners, and companies winding down AI projects that are refreshing
+their H100 and A100 fleets. Unlike giant cloud companies, they have no
+bigger fleet to pass old chips down to, so they need a way to sell them. On the buyer side, we started with smaller GPU clouds
+and companies that rent out computing power. They can't get new chips fast
+enough to keep up with demand, so they already buy more used GPUs than
+anyone else.
+
+## Product
+
+Chipmark covers every step of reselling a used GPU, from checking its health to closing the sale:
+
+<NumberedList color="#E06464">
+<NumberedItem>**Read**: a lightweight collector reads the chip's specs, health, and wear straight from the driver</NumberedItem>
+<NumberedItem>**Rent**: sellers can price and book out a chip's idle hours</NumberedItem>
+<NumberedItem>**Passport**: health, wear, and temperature history are compiled into a digitally signed record, so any later changes are detectable</NumberedItem>
+<NumberedItem>**Sell or borrow**: sellers can use the Passport to set a fair price when selling, or as proof of the GPU's value when borrowing against it</NumberedItem>
+</NumberedList>
+
+The heart of Chipmark is the **collector**, a single **Python** script that a seller
+can run on their own machine with no install. It reads **34 fields** across a card's identity, health,
+wear, and usage, and signs the result so the seller can review the file
+before sending it, but can't alter it afterward.
+
+## Experiments
+
+Before building further, we mapped out every assumption Chipmark's success
+depended on across demand, supply, and value, and rated each claim based on
+confidence.
+
+<ProjectImage
+  src="https://f6ciazohrats9a1e.public.blob.vercel-storage.com/work/projects/chipmark/claims-chain.png"
+  alt="Chipmark claims chain, mapping every assumption by confidence level"
+  caption="Our claims chain: green claims likely hold, yellow are unsure, and red could easily be wrong."
+/>
+
+We then ran three experiments to test our riskiest claims:
+
+<ExperimentTable color="#C94A4A">
+<Experiment question="Can a seller fill in a Passport on their own?" result="25 / 25 fields">We ran the collector on a real NVIDIA T4 as a normal user. It read every reportable field, gave identical results on both runs, and took about 0.2 seconds per chip, well above our bar of 80%.</Experiment>
+<Experiment question="Does proof of condition raise a GPU's price?" result="20–30% swing">Prices for the same model already varied this much across listings. So even if a Passport raised a chip's price by our planned 6% fee<Ref n="3" />, buyers wouldn't be able to tell it apart from normal price differences. We estimate the real premium is closer to 2–5%.</Experiment>
+<Experiment question="Would GPU teams adopt a Passport?" result="2 of 6 said yes">We reached out to 50 teams and 6 replied. Both yeses were teams that buy or run their own GPUs. Lenders wanted independent validation first, and data centers already had their own tools.</Experiment>
+</ExperimentTable>
+
+We iterated on the product based on each result:
+
+- **Labeling what we can't verify**: The collector can prove a chip's
+  health today, but can only account for about the last month of how
+  the chip was used. So the Passport now labels any older usage history as
+  seller-declared.
+- **Selling on speed, not price**: Since a small price bump would go
+  unnoticed, we now pitch the Passport as a way to sell GPUs faster and
+  get fewer returns, rather than for a higher price.
+- **Starting with the right buyers**: Both teams that said yes buy or run
+  their own GPUs. So we now focus first on research labs and startups
+  shopping for used chips.
+
+## Contributions
+
+My work spanned the research that shaped Chipmark and the experiments
+that tested it:
+
+- **Market research**: I researched the used GPU
+  market, from resale prices and fees, to who sells and buys used chips and
+  what reuse means for e-waste. I used that research to build a
+  **claims chain** and an **evidence ledger**, which map every assumption
+  Chipmark depends on, back each one with sources, and rate how confident
+  we are in it.
+- **Running the collector on real hardware**: I built a **Google Colab**
+  notebook that runs our collector on a T4 GPU twice, once as a normal user
+  (the number that counts) and once as an admin for comparison, producing
+  our first real Passport data.
+- **Honest scoring**: Not every GPU can report every field, so I researched
+  **NVIDIA's documentation** to build a map of which fields each GPU model
+  actually supports. Coverage is now scored against what a card _can_
+  report, and I fixed a bug in our analyzer where failed reads were quietly
+  inflating coverage to 100%.
+- **Pricing and outreach**: I wrote a script to measure how much used GPU
+  prices vary within the same model for our pricing experiment, and helped
+  put together the list of institutions we contacted for our adoption
+  experiment.
+
+## Reflections
+
+Before Product Studio, most of my experience was in building products that
+were already defined. This was the first time I had to start from a blank
+page: coming up with ideas, shaping a vision, researching a market, and
+deciding what was even worth building to address a nuanced problem. Taking
+Chipmark from 0 to 1 was challenging but rewarding, and it pushed me to
+think not just as a builder, but as a founder.
+
+Seeing the Passport work on real hardware was exciting, but the bigger
+lesson was how much every experiment reshaped what we were making. We left
+Demo Day confident that Chipmark is a venture worth pursuing: the Passport
+works, and our next step would be proving that real buyers will use it and
+pay for it.
+
+Chipmark was a class project, so we aren't building it further. But if
+you're working on or interested in GPU reuse / sustainable AI
+hardware, I'd love to chat!
+
+<LinkButton href="https://chipmark-swart.vercel.app/" label="Live Prototype" color="#C94A4A" />
+
+<Sources>
+<Source n="1">Estimate from our <UnderlinedLink href="https://docs.google.com/spreadsheets/d/1QCAXYg3NXxEOFyf0_h25X_2v3CG34akR/edit?usp=sharing">evidence ledger</UnderlinedLink>, based on NVIDIA's <UnderlinedLink href="https://images.nvidia.com/aem-dam/Solutions/documents/HGX-H100-PCF-Summary.pdf">HGX H100 carbon footprint summary</UnderlinedLink>, <UnderlinedLink href="https://www.nvidia.com/en-us/data-center/a100/">A100</UnderlinedLink> and <UnderlinedLink href="https://www.nvidia.com/en-us/data-center/h100/">H100</UnderlinedLink> specs, and <UnderlinedLink href="https://www.epa.gov/egrid/summary-data">EPA grid data</UnderlinedLink>.</Source>
+<Source n="2">Wang, P., Zhang, L.-Y., Tzachor, A., and Chen, W.-Q. <UnderlinedLink href="https://doi.org/10.1038/s43588-024-00712-6">E-waste challenges of generative artificial intelligence</UnderlinedLink>. <em>Nature Computational Science</em> 4, 818–823 (2024).</Source>
+<Source n="3">Our planned take rate from our <UnderlinedLink href="https://docs.google.com/spreadsheets/d/1QCAXYg3NXxEOFyf0_h25X_2v3CG34akR/edit?usp=sharing">evidence ledger</UnderlinedLink>, set between <UnderlinedLink href="https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822">eBay's</UnderlinedLink> (about 7% on an $18,000 GPU) and <UnderlinedLink href="https://guitarworld.com/news/reverb-raises-selling-fee-from-35-to-5-percent">Reverb's</UnderlinedLink> (5%) seller fees.</Source>
+</Sources>
