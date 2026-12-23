@@ -1,0 +1,135 @@
+---
+name: "CareBuddy"
+org: ""
+date: "2026"
+timeline: "September 2026 – December 2026"
+role: "UX Researcher & Designer"
+team: "4 Members"
+tags: ["Accessibility", "UI/UX", "Mobile", "Research"]
+stack: ["figma"]
+description: "An accessible healthcare companion app that allows people with chronic conditions to log their health their way and see patterns over time."
+image: "https://f6ciazohrats9a1e.public.blob.vercel-storage.com/work/projects/carebuddy/cover-v4.png"
+type: "project"
+---
+
+## Overview
+
+For my **Accessibility and Inclusive Design** class at **Cornell Tech**, I
+worked in a team of 4 to design **CareBuddy**, a healthcare companion app
+that helps people with chronic conditions or disabilities manage their
+health day to day. Users can log their
+symptoms and medications via 3 input methods, tap, type, or talk, and CareBuddy
+turns those logs into personalized insights about their health over time.
+
+## The Problem
+
+At almost every appointment, a doctor asks some version of the same
+question: _"How have the last few weeks been?"_ For people with chronic
+conditions, symptoms can change daily, and they're often juggling
+medications, appointments, and notes from different providers. Keeping
+track of it all and spotting patterns, like whether a missed dose led to a
+harder week, can be a lot to manage.
+
+The tools meant to help don't make this much easier. Patient portals like
+**MyChart** are often cluttered and hard to navigate, with crowded menus,
+clinical language, and constant notifications. Many health apps collect
+data, but they leave users to make sense of it on their own, and few adapt
+to a person's specific condition or accessibility needs.
+
+## Who It's For
+
+We designed CareBuddy for **people living with a chronic condition or
+disability who manage most of their daily healthcare on their own**. To keep
+real needs at the center, we built personas such as:
+
+- **A retired librarian with arthritis and low vision**, who struggles with
+  small tap targets and tiny text
+- **A cook with type 2 diabetes** on rotating shifts, who often can't
+  remember whether a dose was already taken
+- **A remote worker with fibromyalgia**, whose "fibro fog" makes it hard to
+  recall how symptoms have changed
+
+Across all of them, the same needs kept coming up: logging had to be quick,
+it had to work for different abilities, and the app had to make sense of
+the data for them.
+
+## Solution
+
+We wanted CareBuddy to meet people where they are, so every feature supports
+multiple interaction options: **tap, type, or talk**. Some days typing feels easy, and other days
+it's easier to just say it out loud. Either way, users can pick whatever
+works best for them in the moment.
+
+<NumberedList color="#D9742A">
+<NumberedItem>**Medication logging**: a gentle reminder opens today's list, and one tap marks a dose as taken. Users can also log by voice or add an as-needed medication like Tylenol.</NumberedItem>
+<NumberedItem>**Symptom check-ins**: a friendly chat asks how the user is feeling. They can type, tap a quick reply like "Moderate," or switch to voice with live captions.</NumberedItem>
+<NumberedItem>**Insights**: CareBuddy sums up the month in plain words, like "less fatigue on training days" or "pain after missed doses." Users can switch to a calendar heat map or a graph, or ask CareBuddy a question about their patterns.</NumberedItem>
+</NumberedList>
+
+Nothing is saved without the user's say, and the result is a clear record they can bring to their
+doctor.
+
+<ProjectImage
+  src="https://f6ciazohrats9a1e.public.blob.vercel-storage.com/work/projects/carebuddy/user-flow.png"
+  alt="CareBuddy user flow: first-time users go through onboarding, then reach the home dashboard, which branches into symptom logging, medication logging, insights, and settings and history"
+  caption="CareBuddy's user flow in FigJam, including onboarding, symptom and medication logging, and insights."
+/>
+
+## Feedback & Refinement
+
+Midway through the semester, we presented our designs to our mentors from
+**ADAPT TechWorks**, New York City's regional center for the state's
+Technology-Related Assistance for Individuals with Disabilities (TRAID)
+program. Drawing on their experience working with people with disabilities,
+they taught us that **there is no single interaction that works for
+everyone**. Voice input can help someone with limited fine motor control,
+but it can also fail someone with a speech disability. Even two people with
+the same disability may need different things.
+
+That feedback shaped our final design:
+
+- **Combining input methods**: Instead of choosing between a voice logger
+  and an AI chat, we merged them so users can switch freely between typing,
+  tapping, and talking.
+- **Never assuming adherence**: Our mentors pointed out that opening a pill
+  bottle doesn't mean a dose was taken. We dropped a smart bottle tag idea
+  and made every log user-confirmed.
+- **Supporting as-needed medications**: We added a way to log over-the-counter
+  and as-needed medications alongside scheduled ones.
+- **Multiple ways to see insights**: AI summaries stay front and center, but
+  users can also explore their data through a heat map or graph.
+- **A voice check**: Users who prefer voice input can read a few sentences
+  aloud first, so CareBuddy can better understand how they naturally speak.
+
+<ProjectVideo
+  src="https://f6ciazohrats9a1e.public.blob.vercel-storage.com/work/projects/carebuddy/demo.mp4"
+  poster="https://f6ciazohrats9a1e.public.blob.vercel-storage.com/work/projects/carebuddy/demo-poster-intro.jpg"
+  title="CareBuddy demo video"
+  caption="Our final demo video, made accessible with captions and audio descriptions."
+/>
+
+## Contributions
+
+My work focused on understanding our users and ensuring CareBuddy adapted to
+their needs from the very first screen:
+
+- **Research and personas**: I helped research the lived experiences behind
+  our project, analyzed existing apps like MyChart and Healow, and built
+  personas and storyboards that guided our design decisions.
+- **Onboarding**: I designed a step-by-step onboarding flow that creates an
+  account, allows users describe their conditions in their own words, and
+  asks for accessibility preferences like text size, button size, contrast,
+  reduced motion, and read-aloud support. Together, these preferences help create
+  a personalized experience.
+- **Settings and voice check**: I designed a settings page that mirrors
+  every onboarding choice, so users can update their needs as they change,
+  along with the optional voice check for users who prefer to talk.
+
+## Reflections
+
+The biggest thing this project taught me is that there's no "most
+accessible" design or one-size-fits-all solution. Two people
+with the same condition can need completely different things. Instead of
+trying to find the single right answer, I learned to design for
+flexibility: giving people more than one way to do things and letting them
+choose what works best for them.
