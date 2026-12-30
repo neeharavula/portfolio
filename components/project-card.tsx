@@ -25,7 +25,7 @@ const ProjectCard = ({ project, priority = false }: ProjectCardProps) => {
         {project.tags.map((tag) => (
           <span
             key={tag}
-            className="rounded-full bg-background-code px-sm py-xs text-xs text-tertiary"
+            className="rounded-full bg-background-code px-sm py-xs text-xs text-tertiary dark:text-primary"
           >
             {tag}
           </span>

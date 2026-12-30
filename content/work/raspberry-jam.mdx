@@ -21,13 +21,6 @@ Users mix music by touching copper pads on the disc to scratch, rewind, or freez
 effects with physical controls. It all runs on a **Raspberry Pi 5**.
 
 
-<ProjectImage
-  src="https://f6ciazohrats9a1e.public.blob.vercel-storage.com/work/projects/raspberry-jam/setup-v2.jpg"
-  alt="Raspberry Jam on a table at demo day: a blue mixer, a gray turntable with copper pads on the disc, a speaker on a stand, and a laptop showing the terminal UI"
-  caption="Raspberry Jam at demo day, with the terminal UI on the laptop behind it."
-  priority
-/>
-
 ## Design
 
 Raspberry Jam has 2 main components:
@@ -49,7 +42,8 @@ We designed and 3D printed nine parts to give Raspberry Jam the look of
 a classic turntable, with room inside for the electronics.
 
 <ProjectImage
-  src="https://f6ciazohrats9a1e.public.blob.vercel-storage.com/work/projects/raspberry-jam/models-overview.png"
+  src="https://f6ciazohrats9a1e.public.blob.vercel-storage.com/work/projects/raspberry-jam/printed-parts-v3.png"
+  width="80%"
   alt="Nine 3D-printed parts: deck, mixer case, mixer lid, platter, platter sensor, speaker stand, tonearm, tonearm base, and tonearm rest"
 />
 
@@ -60,9 +54,9 @@ Stop buttons, two FX buttons, a tempo slider, a volume knob, a touch sensor
 for the disc pads, and two LED displays.
 
 <ProjectImage
-  src="https://f6ciazohrats9a1e.public.blob.vercel-storage.com/work/projects/raspberry-jam/architecture-hardware-v2.png"
+  src="https://f6ciazohrats9a1e.public.blob.vercel-storage.com/work/projects/raspberry-jam/architecture-hardware-v6.png"
   alt="Hardware diagram: a laptop connects to the Raspberry Pi 5 over SSH, the Pi sends audio to a USB speaker and connects over I2C to nine devices, and the MPR121 touch sensor reads the eight copper pads on the disc"
-  caption="Hardware: Every control and display shares one I2C chain to the Pi."
+  caption="Hardware: every control shares one I2C chain to the Pi."
 />
 
 On the software side, a Python loop reads every control every few
@@ -74,9 +68,9 @@ rewinding runs it backwards. Just like real vinyl, the pitch changes with
 the speed.
 
 <ProjectImage
-  src="https://f6ciazohrats9a1e.public.blob.vercel-storage.com/work/projects/raspberry-jam/architecture-software-v2.png"
-  alt="Software diagram: hardware.py, pads.py, tracks and effects feed main.py, which sends commands to audio_engine.py, which drives the speaker, PiTFT, terminal UI, OLED and LEDs"
-  caption="Software: main.py reads the inputs and drives the audio engine. It also updates the OLED, LEDs, and terminal UI directly."
+  src="https://f6ciazohrats9a1e.public.blob.vercel-storage.com/work/projects/raspberry-jam/architecture-software-v6.png"
+  alt="Software diagram: hardware.py, pads.py, tracks and effects feed main.py, which drives audio_engine.py (speaker, PiTFT, terminal UI) and also updates the terminal UI, OLED and LEDs directly"
+  caption="Software: one main loop drives the virtual record deck."
 />
 
 ## User Testing

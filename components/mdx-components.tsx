@@ -10,13 +10,18 @@ type ProjectImageProps = {
   src: string;
   alt: string;
   caption?: string;
+  // Optional max width as a CSS value (e.g. "80%") to show the image
+  // smaller than the full column, centered
+  width?: string;
 };
 
 // Click-to-expand, same mechanism as the Play page's grid
-const ProjectImage = ({ src, alt, caption }: ProjectImageProps) => (
+const ProjectImage = ({ src, alt, caption, width }: ProjectImageProps) => (
   <figure className="mt-8 mb-8">
     {src ? (
-      <ExpandableImage src={src} alt={alt} className="w-full h-auto" />
+      <div className="mx-auto" style={width ? { maxWidth: width } : undefined}>
+        <ExpandableImage src={src} alt={alt} className="w-full h-auto" />
+      </div>
     ) : (
       <div className="aspect-video rounded-lg bg-background-code" />
     )}
@@ -230,7 +235,7 @@ const NumberedList = ({ children, color }: NumberedListProps) => (
         <span
           style={color ? { backgroundColor: color } : undefined}
           className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full font-navigation text-xs font-semibold ${
-            color ? "text-background" : "bg-background-code text-primary"
+            color ? "text-white" : "bg-background-code text-primary"
           }`}
         >
           {index + 1}
